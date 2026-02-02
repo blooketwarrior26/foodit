@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodit | Signup</title>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
+
+<!-- Google Identity Services -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+<style>
+/* GLOBAL STYLES */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Titan One', cursive;
+    background: linear-gradient(135deg, #a8edea, #fed6e3);
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3rem;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header h1 {
+    font-size: 3rem;
+    color: #ffb347;
+    white-space: nowrap;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+}
+
+.button-group a {
+    margin-left: 1rem;
+    padding: 0.8rem 1.8rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #fff;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.button-group a.login { background: linear-gradient(45deg, #ff6a88, #ff99ac); }
+.button-group a.signup { background: linear-gradient(45deg, #6a11cb, #2575fc); }
+.button-group a.play { background: linear-gradient(45deg, #43e97b, #38f9d7); }
+
+.button-group a:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* SIGNUP SECTION */
+.signup-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    padding: 3rem 1rem;
+}
+
+.signup-container {
+    display: flex;
+    background: #fff;
+    padding: 2rem 2rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    max-width: 500px;
+    width: 100%;
+    animation: floatSignup 3s ease-in-out infinite;
+}
+
+/* FORM FULL WIDTH */
+.signup-right {
+    width: 100%;
+}
+
+.signup-right h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #ff5e5e;
+    text-align: center;
+}
+
+.signup-right p {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    color: #333;
+    text-align: center;
+}
+
+.signup-right form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.signup-right input {
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    border-radius: 50px;
+    border: 1px solid #ccc;
+    outline: none;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.signup-right input:focus {
+    border-color: #6a11cb;
+    box-shadow: 0 0 8px rgba(106,17,203,0.3);
+}
+
+.signup-btn {
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #6a11cb, #2575fc);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.signup-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* OR SIGNUP TEXT */
+.or-text {
+    text-align: center;
+    font-size: 0.9rem;
+    margin: 0.5rem 0;
+    color: #555;
+}
+
+/* LOGIN LINK */
+.login-link {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.login-link a {
+    color: #6a11cb;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: #66a6ff;
+    font-size: 0.9rem;
+    color: #fff;
+}
+
+/* FLOATING ANIMATION */
+@keyframes floatSignup {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0px); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .signup-container {
+        padding: 1.5rem 1rem;
+    }
+
+    .signup-right h2 {
+        font-size: 1.8rem;
+    }
+
+    .signup-right input, .signup-btn {
+        font-size: 0.95rem;
+        padding: 0.7rem 0.9rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Foodit</h1>
+    <nav>
+        <div class="button-group">
+            <a href="/login.html" class="login">Login</a>
+            <a href="/signup.html" class="signup">Signup</a>
+            <a href="/play.html" class="play">Play</a>
+        </div>
+    </nav>
+</header>
+
+<section class="signup-section">
+    <div class="signup-container">
+        <div class="signup-right">
+            <h2>Create Your Account</h2>
+            <p>Join Foodit and start learning fun subjects today!</p>
+            <form action="/signup-success.html" method="POST">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <input type="password" name="confirm-password" placeholder="Confirm Password" required>
+                <button type="submit" class="signup-btn">Sign Up</button>
+            </form>
+
+            <!-- OR SIGNUP WITH GOOGLE -->
+            <p class="or-text">or sign up with</p>
+
+            <!-- GOOGLE SIGN-IN BUTTON -->
+            <div id="g_id_onload"
+                 data-client_id="550368383184-nqq75moa4jmvdtfv364m84fem2691r9r.apps.googleusercontent.com"
+                 data-context="signup"
+                 data-ux_mode="popup"
+                 data-login_uri="https://yourwebsite.com/signup-success.html"
+                 data-auto_prompt="false">
+            </div>
+
+            <div class="g_id_signin" data-type="standard" data-size="large" data-theme="outline" data-text="signup_with" data-shape="pill" data-width="100%"></div>
+
+            <p class="login-link">Already have an account? <a href="/login.html">Login</a></p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    &copy; 2026 Foodit | Learn. Explore. Have Fun!
+</footer>
+
+</body>
+</html>

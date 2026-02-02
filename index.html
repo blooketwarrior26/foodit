@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodit | Learn Anything in a Fun Way!</title>
+<!-- Titan One font -->
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background: linear-gradient(135deg, #a8edea, #fed6e3);
+        color: #333;
+        overflow-x: hidden;
+        font-family: 'Titan One', cursive;
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 3rem;
+        background: rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(10px);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    header h1 {
+        font-size: 3rem;
+        color: #ffb347;
+        white-space: nowrap;
+        letter-spacing: 2px;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+    }
+
+    /* Buttons style */
+    .button-group a, .hero-buttons a {
+        margin-left: 1rem;
+        padding: 0.8rem 1.8rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        text-decoration: none;
+        font-family: 'Titan One', cursive;
+        color: #fff;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .button-group a:hover, .hero-buttons a:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    /* Specific button gradients */
+    .login { background: linear-gradient(45deg, #ff6a88, #ff99ac); }
+    .signup { background: linear-gradient(45deg, #6a11cb, #2575fc); }
+    .play { background: linear-gradient(45deg, #43e97b, #38f9d7); }
+
+    /* Hero Section */
+    .hero {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 6rem 2rem 4rem 2rem;
+        background: linear-gradient(120deg, #89f7fe, #66a6ff);
+        color: #fff;
+    }
+
+    .hero h2 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin-bottom: 2rem;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .hero-buttons { display: flex; gap: 1rem; margin-top: 1rem; }
+
+    .hero img {
+        width: 200px;
+        animation: floatHero 3s ease-in-out infinite;
+        margin-top: 2rem;
+    }
+
+    /* Subjects Section */
+    .subjects {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        padding: 2rem 1rem;
+        background: #f0f4f8; /* looks like a screen */
+        border-radius: 20px;
+        max-width: 900px;
+        margin: 2rem auto;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    /* Floating animation for subjects */
+    @keyframes floatSubjects {
+        0% { transform: translateY(0px) rotate(0deg); }
+        25% { transform: translateY(-6px) rotate(1deg); }
+        50% { transform: translateY(-12px) rotate(-1deg); }
+        75% { transform: translateY(-6px) rotate(1deg); }
+        100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    .card {
+        background: #fff;
+        border-radius: 15px;
+        padding: 1.5rem 2rem;
+        flex: 1 1 150px;
+        max-width: 160px;
+        text-align: center;
+        cursor: pointer;
+        animation: floatSubjects 4s ease-in-out infinite;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card h3 {
+        font-size: 2rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .card p {
+        font-size: 1rem;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .card:hover {
+        transform: translateY(-8px) scale(1.05);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    footer {
+        text-align: center;
+        padding: 2rem;
+        background: #66a6ff;
+        font-size: 0.9rem;
+        color: #fff;
+        margin-top: 4rem;
+    }
+
+    /* Hero floating animation */
+    @keyframes floatHero {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        header h1 { font-size: 2.5rem; }
+        .hero h2 { font-size: 2.2rem; }
+    }
+
+    @media (max-width: 480px) {
+        header h1 { font-size: 2rem; }
+        .button-group a, .hero-buttons a { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
+        .subjects { gap: 1rem; padding: 1rem; }
+        .card { max-width: 140px; padding: 1rem 1.5rem; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Foodit</h1>
+    <nav>
+        <div class="button-group">
+            <a href="/login.html" class="login">Login</a>
+            <a href="/signup.html" class="signup">Signup</a>
+            <a href="/play.html" class="play">Play</a>
+        </div>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Learn Anything, Anywhere, Anytime!</h2>
+    <p>Foodit isn’t just about food—it’s your hub for fun, interactive learning. Explore different subjects with simple icons and cool visuals!</p>
+    <div class="hero-buttons">
+        <a href="/login.html" class="login">Login</a>
+        <a href="/signup.html" class="signup">Signup</a>
+    </div>
+    <!-- Laptop/Computer icon 💻 -->
+    <img src="https://cdn-icons-png.flaticon.com/512/1006/1006771.png" alt="Computer icon">
+</section>
+
+<section id="subjects" class="subjects">
+    <div class="card">
+        <h3>➕</h3>
+        <p>Math</p>
+    </div>
+    <div class="card">
+        <h3>🧪</h3>
+        <p>Science</p>
+    </div>
+    <div class="card">
+        <h3>🌎</h3>
+        <p>World History</p>
+    </div>
+    <div class="card">
+        <h3>❤</h3>
+        <p>Health</p>
+    </div>
+    <div class="card">
+        <h3>🎵</h3>
+        <p>Music</p>
+    </div>
+</section>
+
+<footer>
+    &copy; 2026 Foodit | Learn. Explore. Have Fun!
+</footer>
+
+</body>
+</html>
